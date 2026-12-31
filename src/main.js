@@ -52,6 +52,42 @@ const availableThemes = new Set(themeOptions.map(([value]) => value));
 const savedTheme = localStorage.getItem('dabby-theme');
 document.documentElement.dataset.theme = availableThemes.has(savedTheme) ? savedTheme : 'light';
 
+function createRandomWigSamples() {
+  const fields = $$('.wig-field');
+  if (!fields.length) return;
+  const palettes = [
+    ['#171015','#4a3038','#8a626a'],
+    ['#24151b','#5d3a43','#a77a78'],
+    ['#100d10','#30252a','#756269'],
+    ['#3a241b','#70493a','#b18a72'],
+  ];
+  fields.forEach(field => {
+    field.innerHTML = '';
+    const count = window.innerWidth < 580 ? 4 : 7;
+    for (let i = 0; i < count; i++) {
+      const palette = palettes[Math.floor(Math.random() * palettes.length)];
+      const side = i % 2 === 0 ? 4 + Math.random() * 16 : 78 + Math.random() * 16;
+      const top = 8 + Math.random() * 78;
+      const size = 70 + Math.random() * 95;
+      const wig = document.createElement('span');
+      wig.className = 'wig-float';
+      wig.style.setProperty('--left', `${side}%`);
+      wig.style.setProperty('--top', `${top}%`);
+      wig.style.setProperty('--size', `${size}px`);
+      wig.style.setProperty('--duration', `${9 + Math.random() * 8}s`);
+      wig.style.setProperty('--delay', `${-Math.random() * 10}s`);
+      wig.style.setProperty('--wig-z', `${-8 + Math.random() * 16}deg`);
+      wig.style.setProperty('--wig-r', `${-12 + Math.random() * 24}deg`);
+      wig.style.setProperty('--wig-x', `${-16 + Math.random() * 32}px`);
+      wig.style.setProperty('--wig-y', `${-14 + Math.random() * 28}px`);
+      wig.style.setProperty('--wig-dark', palette[0]);
+      wig.style.setProperty('--wig-mid', palette[1]);
+      wig.style.setProperty('--wig-light', palette[2]);
+      field.appendChild(wig);
+    }
+  });
+}
+
 const defaultTextureOptions = ['Straight','Body Wave','Loose Wave','Deep Wave','Water Wave','Curly','Kinky Straight','Kinky Curly','Yaki','Jerry Curl'];
 const defaultHairTypeOptions = ['Human hair','Synthetic','Human hair blend','Brazilian','Peruvian','Malaysian','Indian'];
 const defaultCategoryOptions = ['Wigs','Bundles','Hair accessories','Braiding hair','Synthetic hair','Closures and frontals'];
@@ -561,6 +597,7 @@ document.addEventListener('submit', async event => {
 });
 
 ['search','category-filter','texture-filter','sort-filter'].forEach(id => $(`#${id}`)?.addEventListener('input',renderProducts));
+createRandomWigSamples();
 if ($('#year')) $('#year').textContent = new Date().getFullYear();
 $('#contact-whatsapp')?.addEventListener('click',event=>{
   const url = waLink('Hello Dabby Hair Sensation! I would like help choosing a hair style.');

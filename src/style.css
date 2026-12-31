@@ -113,3 +113,38 @@ html[data-theme] .admin-product-row{border-radius:8px}
 .footer-contact-links a{color:inherit;text-decoration:none;padding:6px 8px}
 .footer-contact-links a:hover{text-decoration:underline}
 @media(max-width:700px){.contact-links{grid-template-columns:1fr}.contact-flyer{max-width:340px}.contact-main-cta{margin-top:18px}.footer-contact-links{gap:6px}}
+
+/* Glassmorphic animated homepage and admin studio */
+.glass-animated-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:radial-gradient(circle at 15% 15%,rgba(221,184,154,.38),transparent 28%),radial-gradient(circle at 82% 70%,rgba(112,63,87,.22),transparent 32%),linear-gradient(135deg,#fffaf7 0%,#f4e4df 48%,#ead9d6 100%)}
+.glass-animated-bg:before,.glass-animated-bg:after{content:"";position:absolute;width:38vw;height:38vw;border-radius:50%;filter:blur(70px);opacity:.28;animation:glassDrift 14s ease-in-out infinite alternate}
+.glass-animated-bg:before{left:-12vw;top:20vh;background:#c98ea3}
+.glass-animated-bg:after{right:-10vw;bottom:-12vh;background:#d9b27d;animation-delay:-7s}
+.glass-orb{position:absolute;border:1px solid rgba(255,255,255,.58);border-radius:50%;background:rgba(255,255,255,.12);box-shadow:inset 12px 12px 30px rgba(255,255,255,.34),0 18px 50px rgba(74,43,55,.12);backdrop-filter:blur(10px);animation:orbFloat 12s ease-in-out infinite}
+.orb-a{width:180px;height:180px;left:-50px;top:18%}.orb-b{width:110px;height:110px;right:9%;top:12%;animation-delay:-4s}.orb-c{width:230px;height:230px;right:-100px;bottom:5%;animation-delay:-8s}
+.wig-field{position:absolute;inset:0;perspective:900px}
+.wig-float{--wig-x:0px;--wig-y:0px;--wig-r:0deg;position:absolute;left:var(--left);top:var(--top);width:var(--size);height:calc(var(--size)*1.28);transform-style:preserve-3d;animation:wigOrbit var(--duration) ease-in-out infinite alternate;animation-delay:var(--delay);filter:drop-shadow(0 18px 20px rgba(49,25,35,.20));opacity:.72}
+.wig-float:before{content:"";position:absolute;inset:8% 5% 0;border-radius:48% 48% 38% 38%;background:radial-gradient(circle at 32% 18%,rgba(255,255,255,.44),transparent 8%),linear-gradient(105deg,var(--wig-dark),var(--wig-mid) 34%,var(--wig-light) 55%,var(--wig-dark));box-shadow:inset -12px -8px 25px rgba(20,8,13,.32),inset 10px 8px 18px rgba(255,255,255,.18),0 0 0 1px rgba(255,255,255,.18);transform:rotateY(var(--wig-r)) rotateZ(var(--wig-z));backdrop-filter:blur(2px)}
+.wig-float:after{content:"";position:absolute;left:17%;right:17%;top:0;height:22%;border-radius:50% 50% 42% 42%;background:linear-gradient(135deg,var(--wig-light),var(--wig-dark));border:1px solid rgba(255,255,255,.28);box-shadow:0 8px 12px rgba(30,14,20,.18);transform:translateZ(18px) rotateZ(var(--wig-z))}
+.wig-float:nth-child(3n){opacity:.42}.wig-float:nth-child(4n){filter:blur(.15px) drop-shadow(0 18px 20px rgba(49,25,35,.16))}
+.site-header{background:rgba(255,250,247,.72)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.62)!important;position:relative;z-index:5}
+#app,.admin-page-main{position:relative;z-index:1}
+.hero{background:linear-gradient(145deg,rgba(66,26,43,.92),rgba(89,38,60,.78))!important;backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.12);border-radius:0 0 28px 28px;box-shadow:0 30px 80px rgba(66,26,43,.16);overflow:hidden}
+.hero-image-card,.floating-tag,.trust-strip,.texture-section,.about-section,.contact-section,.shop-page-banner,.admin-page-card,.admin-page-intro,.shop-section,footer{backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.texture-section{background:rgba(242,230,224,.72)!important;border:1px solid rgba(255,255,255,.58);border-radius:24px;margin:28px 5%;box-shadow:0 18px 55px rgba(67,43,51,.08)}
+.about-section{margin:20px 4%;border-radius:24px;background:rgba(255,250,247,.48)}
+.contact-section{border:1px solid rgba(255,255,255,.18);border-radius:24px;box-shadow:0 24px 70px rgba(55,25,38,.18)}
+.admin-page-card{background:rgba(255,253,250,.72)!important;border:1px solid rgba(255,255,255,.72)!important;border-radius:22px!important;box-shadow:0 24px 70px rgba(72,39,54,.12)!important}
+.admin-page-intro{margin-bottom:18px;padding:26px 28px!important;border:1px solid rgba(255,255,255,.58);border-radius:22px;background:rgba(255,255,255,.38)}
+.option-manager,.upload-panel,.admin-product-row,.product-card,.modal-card,.drawer{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.option-manager,.upload-panel{background:rgba(255,255,255,.48)!important;border-radius:16px!important}
+.admin-product-row{background:rgba(255,255,255,.58)!important}
+.modal-card,.drawer{background:rgba(255,250,247,.88)!important;border:1px solid rgba(255,255,255,.72);box-shadow:0 28px 90px rgba(45,24,33,.24)}
+.button{border-radius:999px}
+.button-outline,.texture-pills button,.product-badge,.floating-tag,.contact-link{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.hero-image-card{border-radius:24px;border:1px solid rgba(255,255,255,.22)}
+.hero-image-placeholder{border-radius:17px}
+@keyframes glassDrift{to{transform:translate3d(7vw,5vh,0) scale(1.12)}}
+@keyframes orbFloat{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(22px,-28px,40px) scale(1.08)}}
+@keyframes wigOrbit{0%{transform:translate3d(var(--wig-x),var(--wig-y),0) rotateX(8deg) rotateY(-18deg) rotateZ(-4deg)}50%{transform:translate3d(calc(var(--wig-x) + 14px),calc(var(--wig-y) - 24px),55px) rotateX(-7deg) rotateY(18deg) rotateZ(5deg)}100%{transform:translate3d(calc(var(--wig-x) - 10px),calc(var(--wig-y) + 18px),20px) rotateX(5deg) rotateY(-8deg) rotateZ(-2deg)}}
+@media(prefers-reduced-motion:reduce){.glass-animated-bg:before,.glass-animated-bg:after,.glass-orb,.wig-float{animation:none!important}}
+@media(max-width:580px){.glass-orb{transform:scale(.55)}.wig-float{opacity:.42}.orb-a{left:-90px}.orb-c{right:-140px}.texture-section,.about-section{margin:12px 4%;border-radius:18px}}
